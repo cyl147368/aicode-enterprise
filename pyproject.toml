@@ -1,0 +1,25 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "aicode-enterprise"
+version = "0.1.0"
+description = "本地优先的企业级 AI 编程助手"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "AiCode Team" }]
+dependencies = []
+
+[project.optional-dependencies]
+anthropic = ["anthropic>=0.92.0"]
+openai = ["openai>=1.0.0"]
+desktop = ["pywebview>=5.0"]
+all = ["anthropic>=0.92.0", "openai>=1.0.0", "pywebview>=5.0"]
+
+[project.scripts]
+aicode = "aicode.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["aicode"]
